@@ -12,7 +12,7 @@ Backs up to a NAS and a local destination with every run.
 
 ## Destinations
 - NAS:   Z:\PLC_Programs  (\\192.168.0.65\Backups)
-- Local: C:\NAS_Backups\PLC
+- Local: C:\Python\NAS_Backups\PLC
 - Log:   Z:\PLC_Programs\plc_backup_log.txt
 
 ## Processors Backed Up

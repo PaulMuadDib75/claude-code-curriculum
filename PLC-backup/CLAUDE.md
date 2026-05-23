@@ -24,7 +24,7 @@ C:\\PLC\\CURRENT\_PLC\_VIRSION\\2026
 
 \- NAS:   Z:\\PLC\_Programs  (mapped from \\\\192.168.0.65\\Backups)
 
-\- Local: C:\\Backups\\PLC
+\- Local: C:\\Python\\NAS\_Backups\\PLC
 
 \- Log:   Z:\\PLC\_Programs\\plc\_backup\_log.txt
 
