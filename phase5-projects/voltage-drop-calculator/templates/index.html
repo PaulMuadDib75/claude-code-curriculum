@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEC Voltage Drop Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>CEC Voltage Drop Calculator</h1>
+        <p class="subtitle">
+            Branch circuit voltage drop per <strong>CEC Rule 8-102</strong>
+            &mdash; 3% maximum for branch circuits
+        </p>
+    </header>
+
+    <!-- ===================== INPUT FORM ===================== -->
+    <form method="POST" action="/">
+
+        <div class="form-row two-col">
+            <!-- Phase selection -->
+            <div class="form-group">
+                <label for="phase">Phase</label>
+                <select id="phase" name="phase" required>
+                    <option value="">-- Select --</option>
+                    <option value="single"
+                        {% if form_data.get('phase') == 'single' %}selected{% endif %}>
+                        Single-phase
+                    </option>
+                    <option value="three"
+                        {% if form_data.get('phase') == 'three' %}selected{% endif %}>
+                        Three-phase
+                    </option>
+                </select>
+            </div>
+
+            <!-- System voltage -->
+            <div class="form-group">
+                <label for="system_voltage">System Voltage (V)</label>
+                <input
+                    type="number"
+                    id="system_voltage"
+                    name="system_voltage"
+                    placeholder="e.g. 120, 240, 208, 347, 600"
+                    min="1"
+                    step="1"
+                    value="{{ form_data.get('system_voltage', '') }}"
+                    required>
+            </div>
+        </div>
+
+        <div class="form-row two-col">
+            <!-- Conductor material -->
+            <div class="form-group">
+                <label for="material">Conductor Material</label>
+                <select id="material" name="material" required>
+                    <option value="">-- Select --</option>
+                    <option value="copper"
+                        {% if form_data.get('material') == 'copper' %}selected{% endif %}>
+                        Copper
+                    </option>
+                    <option value="aluminum"
+                        {% if form_data.get('material') == 'aluminum' %}selected{% endif %}>
+                        Aluminum
+                    </option>
+                </select>
+            </div>
+
+            <!-- Conductor size — populated from CEC table data -->
+            <div class="form-group">
+                <label for="conductor_size">Conductor Size</label>
+                <select id="conductor_size" name="conductor_size" required>
+                    <option value="">-- Select --</option>
+                    {% for size in conductor_sizes %}
+                    <option value="{{ size }}"
+                        {% if form_data.get('conductor_size') == size %}selected{% endif %}>
+                        {{ size }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row two-col">
+            <!-- One-way run length -->
+            <div class="form-group">
+                <label for="length_m">One-Way Run Length (metres)</label>
+                <input
+                    type="number"
+                    id="length_m"
+                    name="length_m"
+                    placeholder="e.g. 30"
+                    min="0.1"
+                    step="0.1"
+                    value="{{ form_data.get('length_m', '') }}"
+                    required>
+            </div>
+
+            <!-- Load current -->
+            <div class="form-group">
+                <label for="load_amps">Load Current (amps)</label>
+                <input
+                    type="number"
+                    id="load_amps"
+                    name="load_amps"
+                    placeholder="e.g. 20"
+                    min="0.1"
+                    step="0.1"
+                    value="{{ form_data.get('load_amps', '') }}"
+                    required>
+            </div>
+        </div>
+
+        <button type="submit">Calculate Voltage Drop</button>
+
+    </form>
+
+    <!-- ===================== VALIDATION ERROR ===================== -->
+    {% if error %}
+    <div class="error-message">
+        <strong>Input Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- ===================== RESULTS ===================== -->
+    {% if result %}
+    <div class="results-card {{ result.pass_fail | lower }}">
+
+        <h2>Calculation Results</h2>
+
+        <div class="result-grid">
+            <div class="result-item">
+                <span class="result-label">Voltage Drop</span>
+                <span class="result-value">{{ result.voltage_drop_volts }} V</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">As Percentage</span>
+                <span class="result-value">{{ result.voltage_drop_percent }}%</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">CEC Limit (Rule 8-102)</span>
+                <span class="result-value">{{ result.threshold_percent }}%</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">CEC Status</span>
+                <span class="result-value status-{{ result.pass_fail | lower }}">
+                    {{ result.pass_fail }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Calculation detail — shows the electrician exactly what was used -->
+        <div class="calc-detail">
+            <span class="detail-label">Formula:</span>
+            <span class="detail-value">{{ result.formula_used }}</span>
+            <span class="detail-label">R (CEC Table D3):</span>
+            <span class="detail-value">{{ result.resistance_ohm_per_km }} Ω/km at 75°C</span>
+        </div>
+
+    </div>
+
+    <!-- Recommendation — only shown on FAIL -->
+    {% if result.pass_fail == "FAIL" %}
+    <div class="recommendation">
+        <h3>Conductor Recommendation</h3>
+        {% if result.recommendation %}
+        <p>
+            To meet the CEC 3% branch circuit limit, upgrade to:
+        </p>
+        <div class="recommended-size">{{ result.recommendation }}</div>
+        <p class="rec-note">
+            This is the minimum conductor size that keeps voltage drop
+            at or below 3.0% for the entered circuit parameters.
+        </p>
+        {% else %}
+        <p class="no-rec">
+            No standard conductor size in CEC Table D3 can meet the 3% limit
+            for this run length and load. Consider:
+        </p>
+        <ul class="no-rec-list">
+            <li>Reducing the one-way run length</li>
+            <li>Increasing the system voltage</li>
+            <li>Splitting the load across multiple circuits</li>
+            <li>Consulting a CEC design engineer</li>
+        </ul>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% endif %}
+    <!-- end results -->
+
+</div>
+<!-- end container -->
+
+</body>
+</html>
