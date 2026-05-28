@@ -1,0 +1,11 @@
+Plant,Equipment,Date,Description,Hours
+Pulp Mill,Conveyor 12,2025-01-20,Replaced motor starter and tested,4
+Pulp Mill,Pump 7,2025-01-20,Troubleshot seal leak alarm - repaired level sensor,3
+Power House,Generator 2,2025-01-21,Monthly inspection and load test,5
+Pulp Mill,Conveyor 12,2025-01-21,Installed new belt sensors and commissioned,3
+Sawmill,Saw Line 3,2025-01-22,Replaced VFD and parameter setup,6
+Power House,Generator 2,2025-01-22,Thermographic scan of switchgear,2
+Sawmill,Saw Line 3,2025-01-23,Fault finding on PLC I/O cards,4
+Pulp Mill,Pump 7,2025-01-23,Installed new pressure transmitter,4
+Sawmill,Saw Line 3,2025-01-24,Commissioned repaired PLC - full line test,5
+Power House,MCC 4,2025-01-24,Breaker maintenance and torque check,3
