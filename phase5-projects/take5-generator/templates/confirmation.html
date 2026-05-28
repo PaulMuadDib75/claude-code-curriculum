@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAKE 5 Generated</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== PAGE HEADER ===== -->
+    <h1>TAKE 5</h1>
+    <p class="subtitle">PDF Generated Successfully</p>
+
+    <!-- ===== SUCCESS BOX ===== -->
+    <div class="success-box">
+        <p>Your TAKE 5 has been saved:</p>
+        <!--
+            {{ filename }} is filled in by Flask with the actual PDF filename.
+            The "filename" CSS class uses a monospace font so it's easy to read.
+            word-break: break-all in CSS ensures long filenames wrap on small screens.
+        -->
+        <p class="filename">{{ filename }}</p>
+    </div>
+
+    <!-- ===== DOWNLOAD BUTTON =====
+         This is an <a> tag (link) styled to look like a button.
+         href="/download/{{ filename }}" calls the Flask download route.
+         The Flask route uses send_from_directory() to safely serve the file.
+    -->
+    <a href="/download/{{ filename }}" class="btn-submit btn-download">
+        Download PDF
+    </a>
+
+    <!-- ===== FILL OUT ANOTHER BUTTON ===== -->
+    <a href="/" class="btn-back">
+        Fill Out Another TAKE 5
+    </a>
+
+</div><!-- end .container -->
+
+</body>
+</html>

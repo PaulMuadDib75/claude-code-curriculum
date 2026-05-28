@@ -1,0 +1,307 @@
+/* ============================================================
+   style.css — Mobile-First Styles for TAKE 5 Generator
+   ============================================================
+   "Mobile-first" means: the base styles are designed for phones.
+   The layout stretches to fit bigger screens automatically.
+   No media queries needed — simple and clean.
+
+   Key mobile decisions:
+   - Font size 16px minimum (prevents iOS from zooming in on input focus)
+   - Full-width inputs and buttons (easy to tap)
+   - Large checkbox tap targets (critical for gloved hands)
+   - Scrollable checkbox containers (keeps page length manageable)
+   ============================================================ */
+
+
+/* --- PAGE RESET ---
+   Remove default spacing that browsers add.
+   box-sizing: border-box means padding is included in the width —
+   so width: 100% really means 100%, with padding inside. */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;          /* 16px minimum prevents iOS zoom */
+    background-color: #e8e8e8;
+    color: #222;
+    padding: 10px;
+}
+
+
+/* --- PAGE CONTAINER ---
+   Centers content on desktop, full-width on phone. */
+.container {
+    max-width: 640px;         /* Comfortable reading width */
+    margin: 0 auto;           /* Centre horizontally on wide screens */
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 18px 16px 24px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+/* --- PAGE HEADINGS --- */
+h1 {
+    font-size: 2.2rem;
+    text-align: center;
+    color: #1a1a1a;
+    letter-spacing: 6px;
+    margin-bottom: 2px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+
+/* --- FIELDSET (section grouping) ---
+   Each section of the form (T, A, K, E) lives inside a fieldset.
+   Like separate bays in a panel — clear visual grouping. */
+fieldset {
+    border: 2px solid #d0d0d0;
+    border-radius: 6px;
+    padding: 12px 12px 16px;
+    margin-bottom: 16px;
+}
+
+legend {
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0 8px;
+    color: #222;
+}
+
+
+/* --- T / A / K / E LETTER BADGES ---
+   The yellow square badges in each section legend. */
+.column-letter {
+    display: inline-block;
+    background-color: #f5c300;   /* Safety yellow */
+    color: #000;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 4px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+
+/* --- LABELS AND TEXT INPUTS --- */
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+textarea {
+    width: 100%;
+    padding: 11px 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 16px;           /* Must stay 16px — prevents iOS zoom */
+    background-color: #fafafa;
+    color: #222;
+    appearance: none;          /* Consistent look across browsers */
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+textarea:focus {
+    outline: 2px solid #f5c300;
+    border-color: #f5c300;
+    background-color: #fff;
+}
+
+textarea {
+    resize: vertical;          /* User can drag to resize vertically */
+}
+
+
+/* --- SECTION HINT TEXT (under legend) --- */
+.section-hint {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 8px;
+    margin-bottom: 2px;
+    font-weight: normal;
+}
+
+
+/* --- CHECKBOX LIST CONTAINER ---
+   A scrollable box that holds the list of checkboxes.
+   max-height keeps it from taking over the whole screen.
+   overflow-y: auto adds a scrollbar only when needed. */
+.checkbox-list {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 4px;
+    background-color: #f9f9f9;
+    margin-top: 6px;
+}
+
+
+/* --- INDIVIDUAL CHECKBOX ITEM ---
+   Each checkbox + its label text is a large tappable block.
+   display: block makes it fill the full width.
+   padding: 10px 8px creates a large tap target — important on phones. */
+.checkbox-item {
+    display: block;
+    padding: 10px 8px;
+    border-bottom: 1px solid #eee;
+    font-weight: normal;       /* Override the bold from the label rule */
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.checkbox-item:last-child {
+    border-bottom: none;
+}
+
+.checkbox-item:active {
+    background-color: #fffbe6;  /* Subtle yellow flash on tap */
+}
+
+/* Make the checkbox square itself slightly bigger */
+.checkbox-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    vertical-align: middle;
+    cursor: pointer;
+    accent-color: #f5c300;     /* Yellow checkmark in modern browsers */
+    flex-shrink: 0;
+}
+
+
+/* --- CUSTOM ENTRY LABEL (smaller, secondary style) --- */
+.custom-label {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: #555;
+    font-weight: normal;
+}
+
+
+/* --- SUBMIT BUTTON ---
+   Large, high-contrast, full-width.
+   Safety yellow background with black text — appropriate for a
+   safety form. Easy to see and tap even with dirty gloves. */
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    background-color: #f5c300;
+    color: #000;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;     /* Needed when <a> is styled as a button */
+    letter-spacing: 0.5px;
+}
+
+.btn-submit:active {
+    background-color: #d4a900; /* Slightly darker when pressed */
+}
+
+
+/* --- DOWNLOAD BUTTON (green variant on confirmation page) ---
+   Green = go / safe / confirmed */
+.btn-download {
+    background-color: #2c8c3c;
+    color: #ffffff;
+    margin-top: 20px;
+}
+
+.btn-download:active {
+    background-color: #246e30;
+}
+
+
+/* --- BACK LINK (on confirmation page) --- */
+.btn-back {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background-color: #eeeeee;
+    color: #333;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-back:active {
+    background-color: #dddddd;
+}
+
+
+/* --- ERROR BOX ---
+   Shown when worker name is missing on submit.
+   Red border/background to draw attention. */
+.error-box {
+    background-color: #ffe0e0;
+    border: 1px solid #cc0000;
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    color: #cc0000;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+
+/* --- SUCCESS BOX (on confirmation page) ---
+   Green border/background to confirm success. */
+.success-box {
+    background-color: #e0f0e0;
+    border: 1px solid #2c8c3c;
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 12px;
+    text-align: center;
+    color: #1a4a22;
+}
+
+.success-box p {
+    margin-bottom: 6px;
+}
+
+/* Filename display — monospace font makes it easy to read */
+.filename {
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: #333;
+    background-color: #f5f5f5;
+    border-radius: 3px;
+    padding: 4px 8px;
+    display: inline-block;
+    word-break: break-all;     /* Wrap long filenames on small screens */
+}

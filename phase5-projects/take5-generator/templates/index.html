@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!--
+        viewport meta tag is critical for mobile.
+        Without it, phones zoom out and make everything tiny.
+        width=device-width: use the phone's actual screen width
+        initial-scale=1.0: don't zoom in or out on load
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAKE 5 - Hazard Assessment</title>
+    <!-- url_for('static', filename='style.css') is Jinja2 syntax -->
+    <!-- It builds the correct URL to our CSS file automatically -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== PAGE HEADER ===== -->
+    <h1>TAKE 5</h1>
+    <p class="subtitle">Field Level Hazard Assessment</p>
+
+    <!-- ===== ERROR MESSAGE =====
+         Only shown if worker_name was left blank on last submit.
+         error is passed from Flask; the block only renders if it has a value.
+    -->
+    {% if error %}
+    <div class="error-box">
+        &#9888; {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- ===== MAIN FORM =====
+         method="POST"  — sends data to the server (not visible in URL)
+         action="/submit" — the Flask route that processes this form
+    -->
+    <form action="/submit" method="POST">
+
+        <!-- ================================================ -->
+        <!-- SECTION: WORKER & JOB DETAILS                    -->
+        <!-- ================================================ -->
+        <fieldset>
+            <legend>Worker &amp; Job Details</legend>
+
+            <label for="worker_name">Worker Name</label>
+            <input
+                type="text"
+                id="worker_name"
+                name="worker_name"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+            >
+
+            <!-- type="date" renders as a native date picker on Android -->
+            <!-- value="{{ today }}" pre-fills with today's date from Flask -->
+            <label for="date">Date</label>
+            <input
+                type="date"
+                id="date"
+                name="date"
+                value="{{ today }}"
+            >
+
+            <!-- type="time" renders as a native time picker on Android -->
+            <label for="time">Time</label>
+            <input
+                type="time"
+                id="time"
+                name="time"
+                value="{{ now }}"
+            >
+
+        </fieldset>
+
+
+        <!-- ================================================ -->
+        <!-- SECTION T: THINK THROUGH THE TASK                -->
+        <!-- ================================================ -->
+        <fieldset>
+            <legend>
+                <span class="column-letter">T</span>
+                Think Through the Task
+            </legend>
+
+            <label for="task_description">
+                Describe the work you are about to do:
+            </label>
+            <textarea
+                id="task_description"
+                name="task_description"
+                rows="4"
+                placeholder="e.g. Replace failed contactor in MCC bucket 4. Isolate feeder, verify de-energized, swap contactor, torque connections."
+            ></textarea>
+
+        </fieldset>
+
+
+        <!-- ================================================ -->
+        <!-- SECTION A: ASSESS / IDENTIFY HAZARDS             -->
+        <!-- ================================================ -->
+        <fieldset>
+            <legend>
+                <span class="column-letter">A</span>
+                Assess / Identify Hazards
+            </legend>
+
+            <p class="section-hint">Select all hazards present for this task:</p>
+
+            <!--
+                Scrollable checkbox list.
+                Jinja2 loops through each hazard from the database.
+                Each checkbox has name="hazards" so Flask collects all
+                checked ones into a list with request.form.getlist("hazards").
+            -->
+            <div class="checkbox-list">
+                {% for hazard in hazards %}
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="hazards"
+                        value="{{ hazard.name }}"
+                    >
+                    {{ hazard.name }}
+                </label>
+                {% endfor %}
+            </div>
+
+            <!-- Custom hazard entry -->
+            <label for="custom_hazard" class="custom-label">
+                Add a custom hazard (will be saved for future use):
+            </label>
+            <input
+                type="text"
+                id="custom_hazard"
+                name="custom_hazard"
+                placeholder="Type custom hazard..."
+            >
+
+        </fieldset>
+
+
+        <!-- ================================================ -->
+        <!-- SECTION K: KNOW THE RISK                         -->
+        <!-- ================================================ -->
+        <fieldset>
+            <legend>
+                <span class="column-letter">K</span>
+                Know the Risk
+            </legend>
+
+            <p class="section-hint">Select all risks associated with this task:</p>
+
+            <div class="checkbox-list">
+                {% for risk in risks %}
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="risks"
+                        value="{{ risk.name }}"
+                    >
+                    {{ risk.name }}
+                </label>
+                {% endfor %}
+            </div>
+
+            <label for="custom_risk" class="custom-label">
+                Add a custom risk (will be saved for future use):
+            </label>
+            <input
+                type="text"
+                id="custom_risk"
+                name="custom_risk"
+                placeholder="Type custom risk..."
+            >
+
+        </fieldset>
+
+
+        <!-- ================================================ -->
+        <!-- SECTION E: ELIMINATE / CONTROL                   -->
+        <!-- ================================================ -->
+        <fieldset>
+            <legend>
+                <span class="column-letter">E</span>
+                Eliminate / Control
+            </legend>
+
+            <p class="section-hint">Select all controls you will apply:</p>
+
+            <div class="checkbox-list">
+                {% for control in controls %}
+                <label class="checkbox-item">
+                    <input
+                        type="checkbox"
+                        name="controls"
+                        value="{{ control.name }}"
+                    >
+                    {{ control.name }}
+                </label>
+                {% endfor %}
+            </div>
+
+            <label for="custom_control" class="custom-label">
+                Add a custom control (will be saved for future use):
+            </label>
+            <input
+                type="text"
+                id="custom_control"
+                name="custom_control"
+                placeholder="Type custom control..."
+            >
+
+        </fieldset>
+
+
+        <!-- ================================================ -->
+        <!-- SUBMIT BUTTON                                     -->
+        <!-- ================================================ -->
+        <button type="submit" class="btn-submit">
+            Generate TAKE 5 PDF
+        </button>
+
+    </form>
+
+</div><!-- end .container -->
+
+</body>
+</html>
