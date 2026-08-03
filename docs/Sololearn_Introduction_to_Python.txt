@@ -1,0 +1,189 @@
+Lesson Takeaways
+
+Getting started with Python:
+	
+Writing Code
+
+🌟 humans use code to give instructions to machines
+
+🌟 the print() instruction displays a message on the screen
+
+
+Memory & Variables
+
+🌟 Computer programs use variables to remember important information
+
+🌟 A variable has a name and a value
+
+🌟 You can create a variable by connecting the name and the value with an equal sign =
+
+
+Text Data
+
+🌟 A piece of text is called a string
+
+🌟 Strings require quotation marks
+
+🌟 The print() statement is used to send a value to the screen
+
+
+Numerical Data
+
+🌟 Numerical values can be stored in variables
+
+🌟 You can access the value stored in a variable by calling its name
+
+🌟 Numerical data should not be surrounded by quotation marks
+
+
+Working with Variables
+
+🌟 You can run calculations using the values stored in variables
+
+🌟 You can store the result of a calculation in a variable
+
+🌟 Updating the value of a variable is called reassigning a variable
+
+
+Going Deeper with Python:
+
+Debugging
+
+🌟 Errors in code are known as bugs
+
+🌟 Code is executed line by line from top to bottom
+
+🌟 Code execution is interrupted by bugs
+
+
+Standards and Best Practices
+
+🌟 You can add comments to your code with the hash symbol #
+
+🌟 Python is a case-sensitive language
+
+🌟 Snake case is the best practice when creating multi-word variable
+
+
+Applying Best Practices
+
+🌟 Spaces are not allowed in variable names
+
+🌟 A variable name cannot start with a number
+
+🌟 Best practices can help you avoid errors
+
+
+Inputs and Outputs
+
+🌟 inputs and outputs help machines communicate with the outside world
+
+🌟 the input() instruction allows the user to enter a value into your program
+
+🌟 the print() instruction is used to generate an output
+
+
+Data Types
+
+🌟 computers store and process different data types differently
+
+🌟 string is the data type for text
+
+🌟 integer and float are data types for numbers
+
+
+Working with Data:
+
+Data Type Checking
+
+🌟 the type() instruction is used to check the data type
+
+🌟 the division of two integers always produces a float
+
+
+Data Conversions
+
+🌟 you can change the data type of a value with int(), float() and str()
+
+🌟 there are implicit and explicit data type conversions in Python
+
+🌟 str(), int(), float() instructions are explicit conversions
+
+
+Fixing Data Types
+
+🌟 you can use explicit data type conversions to avoid bugs in your programs
+
+🌟 int() ensures that the user input is treated as an integer number
+
+🌟 str() can help you concatenate numbers with text
+
+
+Comparison Operations
+
+🌟 the Boolean data type has one of two possible values: True or False
+
+🌟 a comparison operation always results in a Boolean
+
+
+Logical Operations
+
+🌟 logical operations take multiple Boolean values as input
+
+🌟 logical operations produce a single Boolean value as output
+
+🌟 "and" and "or" are examples of logical operations
+
+
+Combining Comparison and Logical Operations
+
+🌟 You can store boolean values in variables
+
+🌟 You can store the result of logical and comparison operations in variables
+
+🌟 You can combine operations with logical and comparison operators
+
+
+Control Flow:
+
+Control Flow
+
+🌟 You use sequencing, iteration and selection to control the flow of instructions
+
+🌟 An algorithm is a set of step-by-step instructions to complete a task
+
+🌟 Algorithms can be represented in different ways
+
+
+For Loops
+
+🌟 you can implement iteration into your programs with the for loop
+
+🌟 the initial loop statement must be followed by a colon : symbol
+
+🌟 the code that gets repeated must be indented
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
